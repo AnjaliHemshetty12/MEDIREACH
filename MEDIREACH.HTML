@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=5.0">
+<title> Medi Reach Blood Donor Finder </title>
+<style>
+/* ------------------------------ GLOBAL STYLE ------------------------------ */
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    background:#fff5f5;
+}
+.home-title{
+    color:white;
+        text-align: center;
+    }
+.home-subtext{
+    color:white;
+}
+header{
+    background: #b10024;
+    padding: 15px;
+    color:#fff;
+    text-align:center;
+    font-size:30px;
+    font-weight:bolder;
+}
+nav{
+    background:#b10024;
+    padding:12px;
+    text-align:center;
+}
+nav button{
+    background:#fff;
+    color:#b10024;
+    border:none;
+    padding:10px 18px;
+    margin:5px;
+    border-radius:25px;
+    cursor:pointer;
+    transition:0.2s;
+    font-weight:bold;
+}
+nav button:hover{
+    background:#ff1d55d5;
+    color:#fff;
+}
+
+section{
+    display:none;
+    padding:50px;
+}
+.active{
+    display:block;
+}
+
+.card{
+    background:#b10024;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 20px 20px rgb(230, 226, 226);
+    margin-bottom:20px;
+}
+
+input, select{
+    width:100%;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    margin-top:5px;
+}
+
+button.submit-btn{
+    width:100%;
+    padding:12px;
+    border:none;
+    background:#b10024;
+    color:#fff;
+    border-radius:30px;
+    margin-top:10px;
+    font-size:16px;
+    cursor:pointer;
+}
+button.submit-btn:hover{
+    background:#b10024;
+}
+
+.inventory-item{
+    display:flex;
+    justify-content:space-between;
+    padding:12px;
+    background:#ffe1e1;
+    border-radius:10px;
+    margin-bottom:20px;
+    font-weight:bold;
+    color:#b10024;
+}
+.style1 { color: #FFFFFF; text-align: center; }
+.style2 { color: white; text-align: center; }
+</style>
+</head>
+
+<body bgcolor="#ffffff">
+
+<header>MediReach Blood Management System</header>
+
+<nav>
+    <button onclick="showSection('home')"><b>Home</b></button>
+    <button onclick="showSection('donor')">Donor</button>
+    <button onclick="showSection('request')">Request</button>
+    <button onclick="showSection('inventory')">Inventory</button>
+    <button onclick="openLogin()">Admin Login</button>
+</nav>
+
+<section id="home" class="active">
+    <div class="card" style="margin-bottom: 300px; padding-bottom: 300px;">
+        <h2 class="style2">Welcome to Blood Bank Management System</h2>
+        <p class="style1">This system allows donors and receivers to submit information, and admins to manage blood inventory.</p>
+    </div>
+</section>
+
+<!-- ------------------------------ DONOR FORM ------------------------------ -->
+<section id="donor">
+    <div class="card">
+        <h2 style="text-align: center; color: #FFFFFF;">Donor Registration</h2>
+
+        <form onsubmit="submitDonor(event)">
+            <label style="color: #FFFFFF">Full Name</label>
+            <input type="text" required>
+
+            <label style="color: #FFFFFF">Age</label>
+            <input type="number" required>
+
+            <label style="color: #FFFFFF">Blood Group</label>
+            <select id="donorBlood" required>
+                <option>A+</option><option>A-</option>
+                <option>B+</option><option>B-</option>
+                <option>O+</option><option>O-</option>
+                <option>AB+</option><option>AB-</option>
+            </select>
+
+            <label style="color: #FFFFFF">Units Donating</label>
+            <input type="number" id="donorUnits" required>
+
+            <label style="color: #FFFFFF">Mobile Number</label>
+            <input type="text" required>
+
+            <button class="submit-btn" type="submit">Submit Donor Details</button>
+        </form>
+    </div>
+</section>
+
+<!-- ------------------------------ BLOOD REQUEST ------------------------------ -->
+<section id="request">
+    <div class="card">
+        <h2 style="text-align: center; color: #FFFFFF;">Blood Request</h2>
+
+        <form onsubmit="submitRequest(event)">
+            <label style="color: #FFFFFF">Patient Name</label>
+            <input type="text" required>
+
+            <label style="color: #FFFFFF">Required Blood Group</label>
+            <select id="reqBlood" required>
+                <option>A+</option><option>A-</option>
+                <option>B+</option><option>B-</option>
+                <option>O+</option><option>O-</option>
+                <option>AB+</option><option>AB-</option>
+            </select>
+
+            <label style="color: #FFFFFF">Units Required</label>
+            <input type="number" id="reqUnits" required>
+
+            <label style="color: #FFFFFF">Mobile Number</label>
+            <input type="text" required>
+
+            <button class="submit-btn" type="submit">Submit Blood Request</button>
+        </form>
+    </div>
+</section>
+
+<!-- ------------------------------ INVENTORY ------------------------------ -->
+<section id="inventory">
+    <div class="card">
+        <h2 style="text-align: center; color: #FFFFFF;">Blood Inventory</h2>
+
+        <div class="inventory-item"><span>A+</span> <span id="invAplus">18</span> Units</div>
+        <div class="inventory-item"><span>A-</span> <span id="invAminus">9</span> Units</div>
+        <div class="inventory-item"><span>B+</span> <span id="invBplus">14</span> Units</div>
+        <div class="inventory-item"><span>B-</span> <span id="invBminus">7</span> Units</div>
+        <div class="inventory-item"><span>O+</span> <span id="invOplus">25</span> Units</div>
+        <div class="inventory-item"><span>O-</span> <span id="invOminus">10</span> Units</div>
+        <div class="inventory-item"><span>AB+</span> <span id="invABplus">6</span> Units</div>
+        <div class="inventory-item"><span>AB-</span> <span id="invABminus">4</span> Units</div>
+    </div>
+</section>
+
+<!-- ------------------------------ POPUP LOGIN ------------------------------ -->
+<div id="loginPopup">
+    <div class="popup-box">
+        <h2>Admin Login</h2>
+
+        <label>Username</label>
+        <input type="text" id="adminUser">
+
+        <label>Password</label>
+        <input type="password" id="adminPass">
+
+        <button onclick="adminLogin()">Login</button>
+    </div>
+</div>
+
+
+<script>
+/* ------------------------------ INVENTORY OBJECT ------------------------------ */
+let inventory = {
+    "A+": 18, "A-": 9,
+    "B+": 14, "B-": 7,
+    "O+": 25, "O-": 10,
+    "AB+": 6, "AB-": 4
+};
+
+/* ------------------------------ UPDATE INVENTORY DISPLAY ------------------------------ */
+function updateInventoryUI() {
+    document.getElementById("invAplus").textContent = inventory["A+"];
+    document.getElementById("invAminus").textContent = inventory["A-"];
+    document.getElementById("invBplus").textContent = inventory["B+"];
+    document.getElementById("invBminus").textContent = inventory["B-"];
+    document.getElementById("invOplus").textContent = inventory["O+"];
+    document.getElementById("invOminus").textContent = inventory["O-"];
+    document.getElementById("invABplus").textContent = inventory["AB+"];
+    document.getElementById("invABminus").textContent = inventory["AB-"];
+}
+
+/* ------------------------------ NAVIGATION ------------------------------ */
+function showSection(id){
+    document.querySelectorAll("section").forEach(sec => sec.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+}
+
+/* ------------------------------ POPUP ------------------------------ */
+function openLogin(){
+    document.getElementById("loginPopup").style.display="flex";
+}
+window.onclick = function(e){
+    if(e.target == document.getElementById("loginPopup")){
+        document.getElementById("loginPopup").style.display="none";
+    }
+}
+
+/* ------------------------------ ADMIN LOGIN ------------------------------ */
+function adminLogin(){
+    let user = document.getElementById("adminUser").value;
+    let pass = document.getElementById("adminPass").value;
+
+    if(user === "admin" && pass === "admin1234"){
+        alert("✅ Admin Login Successful!");
+        document.getElementById("loginPopup").style.display="none";
+        showSection('inventory');
+    } else {
+        alert("❌ Incorrect username or password!");
+    }
+}
+
+/* ------------------------------ DONOR FORM ------------------------------ */
+function submitDonor(event){
+    event.preventDefault();
+
+    let group = document.getElementById("donorBlood").value;
+    let units = parseInt(document.getElementById("donorUnits").value);
+
+    inventory[group] += units;     // ADD UNITS
+    updateInventoryUI();
+
+    alert("✅ Donor details submitted. Inventory Updated!");
+    event.target.reset();
+}
+
+/* ------------------------------ REQUEST FORM ------------------------------ */
+function submitRequest(event){
+    event.preventDefault();
+
+    let group = document.getElementById("reqBlood").value;
+    let units = parseInt(document.getElementById("reqUnits").value);
+
+    if(inventory[group] >= units){
+        inventory[group] -= units;  // REMOVE UNITS
+        updateInventoryUI();
+        alert("✅ Blood request accepted. Inventory Updated!");
+    } else {
+        alert("❌ Not enough units available!");
+    }
+
+    event.target.reset();
+}
+
+</script>
+
+</body>
+</html>
